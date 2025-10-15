@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>挑战与应对策略</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            overflow: hidden;
+        }
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            color: #1a365d;
+        }
+        .challenge-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .challenge-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            transition: all 0.4s ease;
+        }
+        .tech-challenge::before {
+            background: linear-gradient(90deg, #e53e3e, #fc8181);
+        }
+        .culture-challenge::before {
+            background: linear-gradient(90deg, #d69e2e, #f6ad55);
+        }
+        .ethic-challenge::before {
+            background: linear-gradient(90deg, #805ad5, #b794f6);
+        }
+        .challenge-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: rgba(214, 158, 46, 0.3);
+        }
+        .solution-tag {
+            background: linear-gradient(45deg, #38a169, #48bb78);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: 500;
+        }
+        .challenge-icon {
+            background: linear-gradient(135deg, #e53e3e, #fc8181);
+            box-shadow: 0 10px 30px rgba(229, 62, 62, 0.3);
+        }
+        .challenge-icon.culture {
+            background: linear-gradient(135deg, #d69e2e, #f6ad55);
+            box-shadow: 0 10px 30px rgba(214, 158, 46, 0.3);
+        }
+        .challenge-icon.ethic {
+            background: linear-gradient(135deg, #805ad5, #b794f6);
+            box-shadow: 0 10px 30px rgba(128, 90, 213, 0.3);
+        }
+    </style>
+</head>
+<body class="h-screen w-screen">
+    <!-- Navigation Buttons -->
+    <button id="prevBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+    </button>
+    <button id="nextBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+    
+    <div class="h-full flex flex-col">
+        <!-- Header -->
+        <div class="text-center pt-8 pb-4">
+            <h1 class="section-title text-5xl font-bold mb-4">
+                挑战与应对策略
+            </h1>
+            <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                多维度风险识别与综合性治理框架
+            </p>
+        </div>
+        
+        <!-- Challenges Grid -->
+        <div class="flex-1 flex items-center justify-center px-8">
+            <div class="max-w-7xl w-full">
+                <div class="grid grid-cols-3 gap-8">
+                    <!-- Technical Challenges -->
+                    <div class="challenge-section tech-challenge rounded-2xl p-8">
+                        <div class="text-center mb-6">
+                            <div class="challenge-icon w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">技术挑战</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="p-4 bg-red-50 rounded-lg">
+                                <h4 class="font-semibold text-red-800 mb-2">成本高昂</h4>
+                                <p class="text-sm text-red-600">高精度数字孪生构建需要大量资金投入</p>
+                            </div>
+                            
+                            <div class="p-4 bg-red-50 rounded-lg">
+                                <h4 class="font-semibold text-red-800 mb-2">设备普及率不足</h4>
+                                <p class="text-sm text-red-600">VR/AR设备在部分地区普及率较低</p>
+                            </div>
+                            
+                            <div class="p-4 bg-green-50 rounded-lg">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold text-green-800">应对策略</h4>
+                                    <span class="solution-tag">技术分层</span>
+                                </div>
+                                <p class="text-sm text-green-600">采用"技术分层+渐进升级"策略，轻量化WebXR过渡</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cultural Challenges -->
+                    <div class="challenge-section culture-challenge rounded-2xl p-8">
+                        <div class="text-center mb-6">
+                            <div class="challenge-icon culture w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">文化挑战</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="p-4 bg-yellow-50 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800 mb-2">表达准确性</h4>
+                                <p class="text-sm text-yellow-600">确保文化符号、礼仪流程的准确呈现</p>
+                            </div>
+                            
+                            <div class="p-4 bg-yellow-50 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800 mb-2">过度娱乐化风险</h4>
+                                <p class="text-sm text-yellow-600">避免将严肃文化过度游戏化</p>
+                            </div>
+                            
+                            <div class="p-4 bg-green-50 rounded-lg">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold text-green-800">应对策略</h4>
+                                    <span class="solution-tag">多方参与</span>
+                                </div>
+                                <p class="text-sm text-green-600">建立"多方参与+动态校准"文化保障机制</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Ethical Challenges -->
+                    <div class="challenge-section ethic-challenge rounded-2xl p-8">
+                        <div class="text-center mb-6">
+                            <div class="challenge-icon ethic w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">伦理挑战</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="p-4 bg-purple-50 rounded-lg">
+                                <h4 class="font-semibold text-purple-800 mb-2">UGC产权保护</h4>
+                                <p class="text-sm text-purple-600">用户原创内容的知识产权界定</p>
+                            </div>
+                            
+                            <div class="p-4 bg-purple-50 rounded-lg">
+                                <h4 class="font-semibold text-purple-800 mb-2">隐私安全</h4>
+                                <p class="text-sm text-purple-600">家族历史和个人信息安全保护</p>
+                            </div>
+                            
+                            <div class="p-4 bg-green-50 rounded-lg">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold text-green-800">应对策略</h4>
+                                    <span class="solution-tag">技术保障</span>
+                                </div>
+                                <p class="text-sm text-green-600">构建"技术保障+制度规范"治理框架</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // Function to run animations
+        function runAnimations() {
+            // Reset animation elements to initial state
+            document.querySelectorAll('.section-title, .challenge-section').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = '';
+            });
+            
+            // Animate elements
+            anime.timeline({
+                easing: 'easeOutExpo',
+                duration: 1000
+            })
+            .add({
+                targets: '.section-title',
+                opacity: [0, 1],
+                translateY: [-30, 0],
+            })
+            .add({
+                targets: '.challenge-section',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                delay: anime.stagger(200)
+            }, '-=500');
+        }
+        
+        // Run animations when page loads
+        document.addEventListener('DOMContentLoaded', runAnimations);
+        
+        // Listen for visibility change to re-run animations when slide becomes visible
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                runAnimations();
+            }
+        });
+        
+        // Listen for custom event from parent
+        window.addEventListener('message', (event) => {
+            if (event.data === 'run-animations') {
+                runAnimations();
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                window.parent.postMessage('go-next', '*');
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                window.parent.postMessage('go-prev', '*');
+            }
+        });
+        
+        // Button navigation
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-prev', '*');
+        });
+        
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-next', '*');
+        });
+    </script>
+</body>
+</html>

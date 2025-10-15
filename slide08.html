@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>结论与展望</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #1a365d 0%, #2d3748 50%, #1a365d 100%);
+            overflow: hidden;
+        }
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(45deg, #d69e2e, #f6e05e, #d69e2e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .conclusion-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .conclusion-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d69e2e, #38a169, #3182ce);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .conclusion-card:hover::before {
+            transform: scaleX(1);
+        }
+        .conclusion-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            border-color: rgba(214, 158, 46, 0.3);
+        }
+        .future-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .future-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+        .call-to-action {
+            background: linear-gradient(45deg, #d69e2e, #f6ad55);
+            color: white;
+            font-weight: bold;
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(214, 158, 46, 0.3);
+        }
+        .call-to-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(214, 158, 46, 0.4);
+        }
+    </style>
+</head>
+<body class="h-screen w-screen">
+    <!-- Navigation Buttons -->
+    <button id="prevBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+    </button>
+    <button id="nextBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+    
+    <div class="h-full flex">
+        <!-- Left Content Panel -->
+        <div class="w-1/2 p-12 flex flex-col justify-center">
+            <div class="space-y-8">
+                <h1 class="section-title text-5xl font-bold leading-tight">
+                    结论与展望
+                </h1>
+                
+                <!-- Key Conclusions -->
+                <div class="conclusion-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">核心结论</h3>
+                    <div class="space-y-4">
+                        <p class="text-gray-700 leading-relaxed">
+                            潮汕虚拟侨乡博物馆的建构，是<span class="bg-yellow-100 px-2 py-1 rounded text-yellow-800 font-medium">新质生产力</span>引领下，
+                            对传统服务模式与运营理念的深刻变革。
+                        </p>
+                        <p class="text-gray-700 leading-relaxed">
+                            它不仅是技术应用，更是<span class="bg-green-100 px-2 py-1 rounded text-green-800 font-medium">文化传承机制</span>与
+                            <span class="bg-blue-100 px-2 py-1 rounded text-blue-800 font-medium">颠覆性技术</span>相适应的必然要求。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Future Vision -->
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-white">未来展望</h3>
+                    <div class="space-y-3">
+                        <div class="future-item rounded-lg p-4">
+                            <h4 class="font-semibold text-white mb-2">技术迭代深化</h4>
+                            <p class="text-gray-200 text-sm">推动虚拟体验向更深层次沉浸发展</p>
+                        </div>
+                        
+                        <div class="future-item rounded-lg p-4">
+                            <h4 class="font-semibold text-white mb-2">虚实融合发展</h4>
+                            <p class="text-gray-200 text-sm">线上线下联动构建完整传承生态</p>
+                        </div>
+                        
+                        <div class="future-item rounded-lg p-4">
+                            <h4 class="font-semibold text-white mb-2">文化认同重构</h4>
+                            <p class="text-gray-200 text-sm">为离散文化传承开辟新路径</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Visual Panel -->
+        <div class="w-1/2 relative flex items-center justify-center p-8">
+            <div class="text-center space-y-8">
+                <!-- Innovation Value Chart -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">创新价值</h3>
+                    <div id="valueChart" style="width: 400px; height: 300px;"></div>
+                </div>
+                
+                <!-- Call to Action -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-white">合作呼吁</h3>
+                    <p class="text-gray-200 text-lg">
+                        期待学术界、技术界、文化界和侨务工作者的持续合作
+                    </p>
+                    <a href="#" class="call-to-action">
+                        共同推进潮汕文化数字化传承
+                    </a>
+                </div>
+                
+                <!-- Key Statistics -->
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-4 text-center">
+                        <div class="text-3xl font-bold text-yellow-400">36</div>
+                        <p class="text-gray-200 text-sm">个月实施周期</p>
+                    </div>
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-4 text-center">
+                        <div class="text-3xl font-bold text-green-400">3</div>
+                        <p class="text-gray-200 text-sm">大核心理念</p>
+                    </div>
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-4 text-center">
+                        <div class="text-3xl font-bold text-blue-400">∞</div>
+                        <p class="text-gray-200 text-sm">文化传承价值</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize ECharts
+        const chartDom = document.getElementById('valueChart');
+        const myChart = echarts.init(chartDom);
+        
+        const option = {
+            backgroundColor: 'transparent',
+            tooltip: {
+                trigger: 'item',
+                backgroundColor: 'rgba(0,0,0,0.8)',
+                textStyle: {
+                    color: '#fff'
+                }
+            },
+            series: [{
+                name: '创新价值',
+                type: 'radar',
+                data: [{
+                    value: [90, 85, 95, 88, 92],
+                    name: '虚拟侨乡博物馆',
+                    itemStyle: {
+                        color: '#d69e2e'
+                    },
+                    areaStyle: {
+                        color: 'rgba(214, 158, 46, 0.3)'
+                    }
+                }],
+                symbol: 'circle',
+                symbolSize: 8,
+                lineStyle: {
+                    width: 3,
+                    color: '#d69e2e'
+                }
+            }],
+            radar: {
+                indicator: [
+                    { name: '技术创新', max: 100 },
+                    { name: '文化价值', max: 100 },
+                    { name: '用户体验', max: 100 },
+                    { name: '社会效益', max: 100 },
+                    { name: '可持续性', max: 100 }
+                ],
+                axisName: {
+                    color: '#fff',
+                    fontSize: 12
+                },
+                splitLine: {
+                    lineStyle: {
+                        color: 'rgba(255,255,255,0.2)'
+                    }
+                },
+                axisLine: {
+                    lineStyle: {
+                        color: 'rgba(255,255,255,0.3)'
+                    }
+                }
+            }
+        };
+        
+        myChart.setOption(option);
+    </script>
+
+    <script>
+        // Function to run animations
+        function runAnimations() {
+            // Reset animation elements to initial state
+            document.querySelectorAll('.section-title, .conclusion-card, .future-item').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = '';
+            });
+            
+            // Animate elements
+            anime.timeline({
+                easing: 'easeOutExpo',
+                duration: 1000
+            })
+            .add({
+                targets: '.section-title',
+                opacity: [0, 1],
+                translateX: [-50, 0],
+            })
+            .add({
+                targets: '.conclusion-card, .future-item',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                delay: anime.stagger(200)
+            }, '-=500');
+        }
+        
+        // Run animations when page loads
+        document.addEventListener('DOMContentLoaded', runAnimations);
+        
+        // Listen for visibility change to re-run animations when slide becomes visible
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                runAnimations();
+            }
+        });
+        
+        // Listen for custom event from parent
+        window.addEventListener('message', (event) => {
+            if (event.data === 'run-animations') {
+                runAnimations();
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                window.parent.postMessage('go-next', '*');
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                window.parent.postMessage('go-prev', '*');
+            }
+        });
+        
+        // Button navigation
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-prev', '*');
+        });
+        
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-next', '*');
+        });
+    </script>
+</body>
+</html>

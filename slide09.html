@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学术交流与联系</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #1a365d 0%, #2d3748 50%, #1a365d 100%);
+            overflow: hidden;
+        }
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(45deg, #d69e2e, #f6e05e, #d69e2e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .contact-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d69e2e, #38a169, #3182ce);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .contact-card:hover::before {
+            transform: scaleX(1);
+        }
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            border-color: rgba(214, 158, 46, 0.3);
+        }
+        .avatar-container {
+            background: linear-gradient(135deg, #d69e2e, #f6e05e);
+            box-shadow: 0 15px 35px rgba(214, 158, 46, 0.3);
+        }
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+        .social-icon {
+            background: linear-gradient(45deg, #38a169, #48bb78);
+            box-shadow: 0 8px 25px rgba(56, 161, 105, 0.3);
+        }
+        .qr-placeholder {
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            border: 2px dashed #d69e2e;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen">
+    <!-- Navigation Buttons -->
+    <button id="prevBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+    </button>
+    <button id="nextBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+    
+    <div class="h-full flex">
+        <!-- Left Content Panel -->
+        <div class="w-1/2 p-12 flex flex-col justify-center">
+            <div class="space-y-8">
+                <h1 class="section-title text-5xl font-bold leading-tight">
+                    学术交流与联系
+                </h1>
+                
+                <div class="contact-card rounded-2xl p-8">
+                    <div class="text-center mb-6">
+                        <div class="avatar-container w-32 h-32 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <img src="cartoon_avatar.png" alt="莫永劲" class="w-28 h-28 rounded-full object-cover">
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">莫永劲</h3>
+                
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="contact-item rounded-lg p-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="social-icon w-12 h-12 rounded-full flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">微信</h4>
+                                    <p class="text-gray-600">15017825200</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item rounded-lg p-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="social-icon w-12 h-12 rounded-full flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">邮箱</h4>
+                                    <p class="text-gray-600">moyongj@alumni.sysu.edu.cn</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-gray-300 text-lg">欢迎同行交流讨论，共同推进学术研究！</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Visual Panel -->
+        <div class="w-1/2 relative flex items-center justify-center p-8">
+            <div class="text-center space-y-8">
+                <!-- QR Code Placeholder -->
+                <div class="qr-placeholder rounded-2xl p-8 max-w-sm mx-auto">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">微信扫码添加</h3>
+                    <div class="w-48 h-48 bg-white rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <img src="weixin.png" alt="微信二维码" class="w-full h-full object-contain p-2">
+                    </div>
+                    <p class="text-gray-600 text-sm">扫描二维码添加微信好友</p>
+                </div>
+                
+                <!-- Thank You Message -->
+                <div class="text-center">
+                    <h3 class="text-3xl font-bold text-white mb-4">感谢聆听！</h3>
+                    <p class="text-gray-300 text-lg">期待与各位专家学者的深入交流</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to run animations
+        function runAnimations() {
+            // Reset animation elements to initial state
+            document.querySelectorAll('.section-title, .contact-card, .contact-item, .qr-placeholder').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = '';
+            });
+            
+            // Animate elements
+            anime.timeline({
+                easing: 'easeOutExpo',
+                duration: 1000
+            })
+            .add({
+                targets: '.section-title',
+                opacity: [0, 1],
+                translateX: [-50, 0],
+            })
+            .add({
+                targets: '.contact-card, .contact-item, .qr-placeholder',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                delay: anime.stagger(200)
+            }, '-=500');
+        }
+        
+        // Run animations when page loads
+        document.addEventListener('DOMContentLoaded', runAnimations);
+        
+        // Listen for visibility change to re-run animations when slide becomes visible
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                runAnimations();
+            }
+        });
+        
+        // Listen for custom event from parent
+        window.addEventListener('message', (event) => {
+            if (event.data === 'run-animations') {
+                runAnimations();
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                window.parent.postMessage('go-next', '*');
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                window.parent.postMessage('go-prev', '*');
+            }
+        });
+        
+        // Button navigation
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-prev', '*');
+        });
+        
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-next', '*');
+        });
+    </script>
+</body>
+</html>

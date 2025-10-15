@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技术架构设计</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            overflow: hidden;
+        }
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            color: #1a365d;
+        }
+        .tech-layer {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+        }
+        .tech-layer:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        .infrastructure-layer {
+            border-left-color: #3182ce;
+        }
+        .core-tech-layer {
+            border-left-color: #38a169;
+        }
+        .application-layer {
+            border-left-color: #d69e2e;
+        }
+        .tech-tag {
+            background: linear-gradient(45deg, #d69e2e, #f6e05e);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen">
+    <!-- Navigation Buttons -->
+    <button id="prevBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+    </button>
+    <button id="nextBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+    
+    <div class="h-full flex">
+        <!-- Left Content Panel -->
+        <div class="w-1/2 p-12 flex flex-col justify-center">
+            <div class="space-y-8">
+                <h1 class="section-title text-5xl font-bold leading-tight">
+                    技术架构设计
+                </h1>
+                
+                <p class="text-xl text-gray-700 leading-relaxed">
+                    采用分层设计理念，构建从基础设施到应用生态的完整技术体系
+                </p>
+                
+                 <!-- Application Layer -->
+                    <div class="tech-layer application-layer rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-yellow-800">应用生态层</h3>
+                            <span class="tech-tag">用户体验</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-3 bg-yellow-50 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800">沉浸式体验</h4>
+                                <p class="text-sm text-yellow-600">多感官交互</p>
+                            </div>
+                            <div class="p-3 bg-yellow-50 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800">社交化功能</h4>
+                                <p class="text-sm text-yellow-600">实时互动</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <!-- Core Technology Layer -->
+                    <div class="tech-layer core-tech-layer rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-green-800">核心技术层</h3>
+                            <span class="tech-tag">关键支撑</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="p-3 bg-green-50 rounded-lg text-center">
+                                <h4 class="font-semibold text-green-800 text-sm">创建层</h4>
+                                <p class="text-xs text-green-600">3D建模</p>
+                            </div>
+                            <div class="p-3 bg-green-50 rounded-lg text-center">
+                                <h4 class="font-semibold text-green-800 text-sm">体验层</h4>
+                                <p class="text-xs text-green-600">VR/AR/XR</p>
+                            </div>
+                            <div class="p-3 bg-green-50 rounded-lg text-center">
+                                <h4 class="font-semibold text-green-800 text-sm">生态层</h4>
+                                <p class="text-xs text-green-600">区块链</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                 <!-- Technology Layers -->
+                <div class="space-y-6">
+                    <!-- Infrastructure Layer -->
+                    <div class="tech-layer infrastructure-layer rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-blue-800">基础设施层</h3>
+                            <span class="tech-tag">云端基础</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-3 bg-blue-50 rounded-lg">
+                                <h4 class="font-semibold text-blue-800">混合云架构</h4>
+                                <p class="text-sm text-blue-600">私有云+公有云</p>
+                            </div>
+                            <div class="p-3 bg-blue-50 rounded-lg">
+                                <h4 class="font-semibold text-blue-800">网络保障</h4>
+                                <p class="text-sm text-blue-600">5G/6G + 边缘计算</p>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Visual Panel -->
+        <div class="w-1/2 relative flex items-center justify-center p-8">
+            <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-lg w-full">
+                <img src="tech_architecture_cn.png" alt="技术架构图" class="w-full h-auto rounded-xl mb-6">
+                
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-gray-800 text-center mb-4">关键技术支撑</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🥽</div>
+                            <h4 class="font-semibold text-purple-800">VR/AR/XR</h4>
+                            <p class="text-sm text-purple-600">沉浸式体验</p>
+                        </div>
+                        
+                        <div class="p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg text-center">
+                            <div class="text-3xl mb-2">⛓️</div>
+                            <h4 class="font-semibold text-blue-800">区块链</h4>
+                            <p class="text-sm text-blue-600">确权激励</p>
+                        </div>
+                        
+                        <div class="p-4 bg-gradient-to-br from-green-50 to-green-100 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🤖</div>
+                            <h4 class="font-semibold text-green-800">人工智能</h4>
+                            <p class="text-sm text-green-600">智能交互</p>
+                        </div>
+                        
+                        <div class="p-4 bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-lg text-center">
+                            <div class="text-3xl mb-2">☁️</div>
+                            <h4 class="font-semibold text-yellow-800">云计算</h4>
+                            <p class="text-sm text-yellow-600">弹性扩展</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to run animations
+        function runAnimations() {
+            // Reset animation elements to initial state
+            document.querySelectorAll('.section-title, .tech-layer').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = '';
+            });
+            
+            // Animate elements
+            anime.timeline({
+                easing: 'easeOutExpo',
+                duration: 1000
+            })
+            .add({
+                targets: '.section-title',
+                opacity: [0, 1],
+                translateX: [-50, 0],
+            })
+            .add({
+                targets: '.tech-layer',
+                opacity: [0, 1],
+                translateX: [-30, 0],
+                delay: anime.stagger(200)
+            }, '-=500');
+        }
+        
+        // Run animations when page loads
+        document.addEventListener('DOMContentLoaded', runAnimations);
+        
+        // Listen for visibility change to re-run animations when slide becomes visible
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                runAnimations();
+            }
+        });
+        
+        // Listen for custom event from parent
+        window.addEventListener('message', (event) => {
+            if (event.data === 'run-animations') {
+                runAnimations();
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                window.parent.postMessage('go-next', '*');
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                window.parent.postMessage('go-prev', '*');
+            }
+        });
+        
+        // Button navigation
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-prev', '*');
+        });
+        
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-next', '*');
+        });
+    </script>
+</body>
+</html>

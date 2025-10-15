@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>内容设计策略</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            overflow: hidden;
+        }
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            color: #1a365d;
+        }
+        .strategy-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .strategy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d69e2e, #38a169, #3182ce);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .strategy-card:hover::before {
+            transform: scaleX(1);
+        }
+        .strategy-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border-color: rgba(214, 158, 46, 0.3);
+        }
+        .icon-circle {
+            background: linear-gradient(135deg, #d69e2e, #f6e05e);
+            box-shadow: 0 10px 30px rgba(214, 158, 46, 0.3);
+        }
+        .feature-item {
+            transition: all 0.3s ease;
+        }
+        .feature-item:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="h-screen w-screen">
+    <!-- Navigation Buttons -->
+    <button id="prevBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+    </button>
+    <button id="nextBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+    
+    <div class="h-full flex flex-col">
+        <!-- Header -->
+        <div class="text-center pt-8 pb-4">
+            <h1 class="section-title text-5xl font-bold mb-4">
+                内容设计策略
+            </h1>
+            <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                从被动"观看"到主动"在场"与深度"参与"的体验升级
+            </p>
+        </div>
+        
+        <!-- Content Strategy Grid -->
+        <div class="flex-1 flex items-center justify-center px-8">
+            <div class="max-w-7xl w-full">
+                <div class="grid grid-cols-3 gap-8">
+                    <!-- Strategy 1: Scenarized Narrative -->
+                    <div class="strategy-card rounded-2xl p-8">
+                        <div class="text-center mb-6">
+                            <div class="icon-circle w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">场景化叙事</h3>
+                            <p class="text-gray-600">突破传统线性展览模式</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="feature-item p-4 bg-blue-50 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 mb-2">"闯南洋"VR体验</h4>
+                                <p class="text-sm text-blue-600">第一人称视角重现移民历程</p>
+                            </div>
+                            
+                            <div class="feature-item p-4 bg-green-50 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2">虚拟宗祠祭拜</h4>
+                                <p class="text-sm text-green-600">完整礼仪流程与文化解说</p>
+                            </div>
+                            
+                            <div class="feature-item p-4 bg-yellow-50 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800 mb-2">360°老街漫游</h4>
+                                <p class="text-sm text-yellow-600">开放世界自由探索体验</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Strategy 2: Gamified Interaction -->
+                    <div class="strategy-card rounded-2xl p-8">
+                        <div class="text-center mb-6">
+                            <div class="icon-circle w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">游戏化互动</h3>
+                            <p class="text-gray-600">激发用户主动参与</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="feature-item p-4 bg-purple-50 rounded-lg">
+                                <h4 class="font-semibold text-purple-800 mb-2">文化寻宝游戏</h4>
+                                <p class="text-sm text-purple-600">解谜探索获得文化线索</p>
+                            </div>
+                            
+                            <div class="feature-item p-4 bg-indigo-50 rounded-lg">
+                                <h4 class="font-semibold text-indigo-800 mb-2">方言学习系统</h4>
+                                <p class="text-sm text-indigo-600">AI语音识别与纠错技术</p>
+                            </div>
+                            
+                            <div class="feature-item p-4 bg-pink-50 rounded-lg">
+                                <h4 class="font-semibold text-pink-800 mb-2">传统手艺模拟</h4>
+                                <p class="text-sm text-pink-600">虚拟砌筑、木雕制作体验</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Strategy 3: Socialized Spaces -->
+                    <div class="strategy-card rounded-2xl p-8">
+                        <div class="text-center mb-6">
+                            <div class="icon-circle w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">社交化空间</h3>
+                            <p class="text-gray-600">构建虚拟社区</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="feature-item p-4 bg-red-50 rounded-lg">
+                                <h4 class="font-semibold text-red-800 mb-2">虚拟茶楼</h4>
+                                <p class="text-sm text-red-600">传统建筑风格交流空间</p>
+                            </div>
+                            
+                            <div class="feature-item p-4 bg-orange-50 rounded-lg">
+                                <h4 class="font-semibold text-orange-800 mb-2">虚拟戏台</h4>
+                                <p class="text-sm text-orange-600">英歌舞、潮剧文化演出</p>
+                            </div>
+                            
+                            <div class="feature-item p-4 bg-teal-50 rounded-lg">
+                                <h4 class="font-semibold text-teal-800 mb-2">议事厅</h4>
+                                <p class="text-sm text-teal-600">公共事务讨论空间</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // Function to run animations
+        function runAnimations() {
+            // Reset animation elements to initial state
+            document.querySelectorAll('.section-title, .strategy-card').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = '';
+            });
+            
+            // Animate elements
+            anime.timeline({
+                easing: 'easeOutExpo',
+                duration: 1000
+            })
+            .add({
+                targets: '.section-title',
+                opacity: [0, 1],
+                translateY: [-30, 0],
+            })
+            .add({
+                targets: '.strategy-card',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                delay: anime.stagger(200)
+            }, '-=500');
+        }
+        
+        // Run animations when page loads
+        document.addEventListener('DOMContentLoaded', runAnimations);
+        
+        // Listen for visibility change to re-run animations when slide becomes visible
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                runAnimations();
+            }
+        });
+        
+        // Listen for custom event from parent
+        window.addEventListener('message', (event) => {
+            if (event.data === 'run-animations') {
+                runAnimations();
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                window.parent.postMessage('go-next', '*');
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                window.parent.postMessage('go-prev', '*');
+            }
+        });
+        
+        // Button navigation
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-prev', '*');
+        });
+        
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-next', '*');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>元宇宙技术赋能下潮汕虚拟侨乡博物馆的建构研究</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #1a365d 0%, #2d3748 50%, #1a365d 100%);
+            overflow: hidden;
+        }
+        .hero-title {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(45deg, #d69e2e, #f6e05e, #d69e2e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(214, 158, 46, 0.3);
+        }
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .cultural-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d69e2e' fill-opacity='0.1'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center cultural-pattern">
+    <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+    
+    <!-- Navigation Buttons -->
+    <button id="prevBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+    </button>
+    <button id="nextBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+    
+    <!-- Main Content -->
+    <div class="relative z-10 max-w-6xl mx-auto px-8 text-center">
+        <!-- Hero Image Section -->
+        <div class="mb-12 floating-element">
+            <img src="hero_image2.png" alt="潮汕虚拟侨乡博物馆概念图" class="w-full max-w-4xl mx-auto rounded-2xl shadow-2xl opacity-90">
+        </div>
+        
+        <!-- Title Section -->
+        <div class="space-y-8">
+            <h1 class="hero-title text-6xl md:text-7xl font-bold leading-tight">
+                元宇宙技术赋能下<br>
+                潮汕虚拟侨乡博物馆的建构研究
+            </h1>
+            
+            <div class="flex flex-col items-center space-y-6">
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl px-8 py-4">
+                    <p class="text-2xl text-white font-medium">莫永劲 · 肖立岚</p>
+                </div>
+            </div>
+            
+            <!-- Keywords -->
+            <div class="flex flex-wrap justify-center gap-4 mt-8">
+                <span class="bg-yellow-600 bg-opacity-20 text-yellow-200 px-4 py-2 rounded-full text-sm font-medium">元宇宙</span>
+                <span class="bg-green-600 bg-opacity-20 text-green-200 px-4 py-2 rounded-full text-sm font-medium">虚拟博物馆</span>
+                <span class="bg-blue-600 bg-opacity-20 text-blue-200 px-4 py-2 rounded-full text-sm font-medium">侨乡文化</span>
+                <span class="bg-purple-600 bg-opacity-20 text-purple-200 px-4 py-2 rounded-full text-sm font-medium">文化认同</span>
+                <span class="bg-red-600 bg-opacity-20 text-red-200 px-4 py-2 rounded-full text-sm font-medium">数字人文</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating Elements -->
+    <div class="absolute top-20 left-20 floating-element opacity-30">
+        <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full"></div>
+    </div>
+    <div class="absolute bottom-20 right-20 floating-element opacity-30" style="animation-delay: -2s;">
+        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-full"></div>
+    </div>
+    <div class="absolute top-1/2 left-10 floating-element opacity-30" style="animation-delay: -4s;">
+        <div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full"></div>
+    </div>
+
+    <script>
+        // Function to run animations
+        function runAnimations() {
+            // Reset animation elements to initial state
+            document.querySelectorAll('.hero-title, .floating-element').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = '';
+            });
+            
+            // Animate elements
+            anime.timeline({
+                easing: 'easeOutExpo',
+                duration: 1000
+            })
+            .add({
+                targets: '.hero-title',
+                opacity: [0, 1],
+                translateY: [50, 0],
+            })
+            .add({
+                targets: '.floating-element',
+                opacity: [0, 1],
+                scale: [0.8, 1],
+                delay: anime.stagger(200)
+            }, '-=500');
+        }
+        
+        // Run animations when page loads
+        document.addEventListener('DOMContentLoaded', runAnimations);
+        
+        // Listen for visibility change to re-run animations when slide becomes visible
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                runAnimations();
+            }
+        });
+        
+        // Listen for custom event from parent
+        window.addEventListener('message', (event) => {
+            if (event.data === 'run-animations') {
+                runAnimations();
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                window.parent.postMessage('go-next', '*');
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                window.parent.postMessage('go-prev', '*');
+            }
+        });
+        
+        // Button navigation
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-prev', '*');
+        });
+        
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-next', '*');
+        });
+    </script>
+</body>
+</html>

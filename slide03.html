@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>核心理论框架</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            overflow: hidden;
+        }
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            color: #1a365d;
+        }
+        .framework-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .framework-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d69e2e, #38a169, #3182ce);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .framework-card:hover::before {
+            transform: scaleX(1);
+        }
+        .framework-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border-color: rgba(214, 158, 46, 0.3);
+        }
+        .icon-container {
+            background: linear-gradient(135deg, #d69e2e, #f6e05e);
+            box-shadow: 0 10px 30px rgba(214, 158, 46, 0.3);
+        }
+    </style>
+</head>
+<body class="h-screen w-screen">
+    <!-- Navigation Buttons -->
+    <button id="prevBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+    </button>
+    <button id="nextBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+    
+    <div class="h-full flex flex-col">
+        <!-- Header -->
+        <div class="text-center pt-8 pb-4">
+            <h1 class="section-title text-5xl font-bold mb-4">
+                核心理论框架
+            </h1>
+            <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                构建虚拟侨乡博物馆的三大核心理念
+            </p>
+        </div>
+        
+        <!-- Framework Diagram -->
+        <div class="flex-1 flex items-center justify-center px-8">
+            <div class="max-w-6xl w-full">
+                <div class="grid grid-cols-3 gap-8">
+                    <!-- Framework 1: Digital Twin -->
+                    <div class="framework-card rounded-2xl p-8">
+                        <div class="text-center mb-6">
+                            <div class="icon-container w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">数字孪生下的<br>文化场域复现</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="p-3 bg-blue-50 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 mb-1">物质空间孪生</h4>
+                                <p class="text-sm text-blue-600">骑楼、宗祠、老街精确建模</p>
+                            </div>
+                            
+                            <div class="p-3 bg-green-50 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-1">生活场景孪生</h4>
+                                <p class="text-sm text-green-600">茶楼议事、市集交易动态模拟</p>
+                            </div>
+                            
+                            <div class="p-3 bg-yellow-50 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800 mb-1">节庆氛围孪生</h4>
+                                <p class="text-sm text-yellow-600">英歌舞表演、中秋赏月声景重现</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Framework 2: User Co-creation -->
+                    <div class="framework-card rounded-2xl p-8">
+                        <div class="text-center mb-6">
+                            <div class="icon-container w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">用户共创下的<br>动态文化生态</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="p-3 bg-purple-50 rounded-lg">
+                                <h4 class="font-semibold text-purple-800 mb-1">基础层面</h4>
+                                <p class="text-sm text-purple-600">上传家族老照片、口述史、书信</p>
+                            </div>
+                            
+                            <div class="p-3 bg-indigo-50 rounded-lg">
+                                <h4 class="font-semibold text-indigo-800 mb-1">中间层面</h4>
+                                <p class="text-sm text-indigo-600">参与文化场景补充完善</p>
+                            </div>
+                            
+                            <div class="p-3 bg-pink-50 rounded-lg">
+                                <h4 class="font-semibold text-pink-800 mb-1">核心层面</h4>
+                                <p class="text-sm text-pink-600">共同设计虚拟活动与叙事内容</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Framework 3: Supra-temporal Connection -->
+                    <div class="framework-card rounded-2xl p-8">
+                        <div class="text-center mb-6">
+                            <div class="icon-container w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">超时空下的<br>文化连接枢纽</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="p-3 bg-red-50 rounded-lg">
+                                <h4 class="font-semibold text-red-800 mb-1">空间连接</h4>
+                                <p class="text-sm text-red-600">不同国家侨胞同时"在场"</p>
+                            </div>
+                            
+                            <div class="p-3 bg-orange-50 rounded-lg">
+                                <h4 class="font-semibold text-orange-800 mb-1">时间连接</h4>
+                                <p class="text-sm text-orange-600">打通历史传统与当代发展</p>
+                            </div>
+                            
+                            <div class="p-3 bg-teal-50 rounded-lg">
+                                <h4 class="font-semibold text-teal-800 mb-1">代际连接</h4>
+                                <p class="text-sm text-teal-600">跨代文化传承桥梁</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // Function to run animations
+        function runAnimations() {
+            // Reset animation elements to initial state
+            document.querySelectorAll('.section-title, .framework-card').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = '';
+            });
+            
+            // Animate elements
+            anime.timeline({
+                easing: 'easeOutExpo',
+                duration: 1000
+            })
+            .add({
+                targets: '.section-title',
+                opacity: [0, 1],
+                translateY: [-30, 0],
+            })
+            .add({
+                targets: '.framework-card',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                delay: anime.stagger(200)
+            }, '-=500');
+        }
+        
+        // Run animations when page loads
+        document.addEventListener('DOMContentLoaded', runAnimations);
+        
+        // Listen for visibility change to re-run animations when slide becomes visible
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                runAnimations();
+            }
+        });
+        
+        // Listen for custom event from parent
+        window.addEventListener('message', (event) => {
+            if (event.data === 'run-animations') {
+                runAnimations();
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                window.parent.postMessage('go-next', '*');
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                window.parent.postMessage('go-prev', '*');
+            }
+        });
+        
+        // Button navigation
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-prev', '*');
+        });
+        
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-next', '*');
+        });
+    </script>
+</body>
+</html>

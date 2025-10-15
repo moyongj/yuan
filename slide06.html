@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分阶段实施路径</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            overflow: hidden;
+        }
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            color: #1a365d;
+        }
+        .phase-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .phase-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            transition: all 0.4s ease;
+        }
+        .phase-1::before {
+            background: linear-gradient(90deg, #3182ce, #4299e1);
+        }
+        .phase-2::before {
+            background: linear-gradient(90deg, #38a169, #48bb78);
+        }
+        .phase-3::before {
+            background: linear-gradient(90deg, #d69e2e, #f6ad55);
+        }
+        .phase-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border-color: rgba(214, 158, 46, 0.3);
+        }
+        .timeline-connector {
+            position: relative;
+        }
+        .timeline-connector::after {
+            content: '→';
+            position: absolute;
+            top: 50%;
+            right: -2rem;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #d69e2e;
+            font-weight: bold;
+        }
+        .kpi-item {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-left: 3px solid;
+        }
+        .kpi-blue {
+            border-left-color: #3182ce;
+            background-color: rgba(49, 130, 206, 0.1);
+        }
+        .kpi-green {
+            border-left-color: #38a169;
+            background-color: rgba(56, 161, 105, 0.1);
+        }
+        .kpi-yellow {
+            border-left-color: #d69e2e;
+            background-color: rgba(214, 158, 46, 0.1);
+        }
+    </style>
+</head>
+<body class="h-screen w-screen">
+    <!-- Navigation Buttons -->
+    <button id="prevBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+    </button>
+    <button id="nextBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white rounded-full p-3 transition-all duration-300 z-20 opacity-70 hover:opacity-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+    
+    <div class="h-full flex flex-col">
+        <!-- Header -->
+        <div class="text-center pt-8 pb-4">
+            <h1 class="section-title text-5xl font-bold mb-4">
+                分阶段实施路径
+            </h1>
+            <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                36个月三阶段渐进式发展，确保项目科学稳健落地
+            </p>
+        </div>
+        
+        <!-- Timeline -->
+        <div class="flex-1 flex items-center justify-center px-8">
+            <div class="max-w-7xl w-full">
+                <div class="grid grid-cols-3 gap-8">
+                    <!-- Phase 1 -->
+                    <div class="phase-card phase-1 rounded-2xl p-8 timeline-connector">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl font-bold text-white">1</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">第一阶段</h3>
+                            <p class="text-lg text-blue-600 font-medium">0-12个月</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="p-4 bg-blue-50 rounded-lg">
+                                <h4 class="font-bold text-blue-800 mb-2">核心任务</h4>
+                                <p class="text-sm text-blue-700">数字资源库与基础孪生构建</p>
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <h4 class="font-semibold text-gray-800">关键指标</h4>
+                                <div class="kpi-item kpi-blue">
+                                    <span class="text-sm font-medium">500+ 核心文物数字化</span>
+                                </div>
+                                <div class="kpi-item kpi-blue">
+                                    <span class="text-sm font-medium">1-2个标志性建筑建模</span>
+                                </div>
+                                <div class="kpi-item kpi-blue">
+                                    <span class="text-sm font-medium">标准化分类体系建立</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Phase 2 -->
+                    <div class="phase-card phase-2 rounded-2xl p-8 timeline-connector">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl font-bold text-white">2</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">第二阶段</h3>
+                            <p class="text-lg text-green-600 font-medium">13-24个月</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="p-4 bg-green-50 rounded-lg">
+                                <h4 class="font-bold text-green-800 mb-2">核心任务</h4>
+                                <p class="text-sm text-green-700">核心体验开发与试点运营</p>
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <h4 class="font-semibold text-gray-800">关键指标</h4>
+                                <div class="kpi-item kpi-green">
+                                    <span class="text-sm font-medium">2-3个沉浸式项目</span>
+                                </div>
+                                <div class="kpi-item kpi-green">
+                                    <span class="text-sm font-medium">2-3个侨团内测</span>
+                                </div>
+                                <div class="kpi-item kpi-green">
+                                    <span class="text-sm font-medium">用户满意度≥85%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Phase 3 -->
+                    <div class="phase-card phase-3 rounded-2xl p-8">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl font-bold text-white">3</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">第三阶段</h3>
+                            <p class="text-lg text-yellow-600 font-medium">25-36个月</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="p-4 bg-yellow-50 rounded-lg">
+                                <h4 class="font-bold text-yellow-800 mb-2">核心任务</h4>
+                                <p class="text-sm text-yellow-700">平台生态完善与全面推广</p>
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <h4 class="font-semibold text-gray-800">关键指标</h4>
+                                <div class="kpi-item kpi-yellow">
+                                    <span class="text-sm font-medium">UGC功能完善</span>
+                                </div>
+                                <div class="kpi-item kpi-yellow">
+                                    <span class="text-sm font-medium">全球侨胞推广</span>
+                                </div>
+                                <div class="kpi-item kpi-yellow">
+                                    <span class="text-sm font-medium">月活跃用户≥30%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // Function to run animations
+        function runAnimations() {
+            // Reset animation elements to initial state
+            document.querySelectorAll('.section-title, .phase-card').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = '';
+            });
+            
+            // Animate elements
+            anime.timeline({
+                easing: 'easeOutExpo',
+                duration: 1000
+            })
+            .add({
+                targets: '.section-title',
+                opacity: [0, 1],
+                translateY: [-30, 0],
+            })
+            .add({
+                targets: '.phase-card',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                delay: anime.stagger(300)
+            }, '-=500');
+        }
+        
+        // Run animations when page loads
+        document.addEventListener('DOMContentLoaded', runAnimations);
+        
+        // Listen for visibility change to re-run animations when slide becomes visible
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                runAnimations();
+            }
+        });
+        
+        // Listen for custom event from parent
+        window.addEventListener('message', (event) => {
+            if (event.data === 'run-animations') {
+                runAnimations();
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                window.parent.postMessage('go-next', '*');
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                window.parent.postMessage('go-prev', '*');
+            }
+        });
+        
+        // Button navigation
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-prev', '*');
+        });
+        
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            window.parent.postMessage('go-next', '*');
+        });
+    </script>
+</body>
+</html>
